@@ -128,8 +128,8 @@ Python 3 with the command line tools.
 python3 --version
 ```
 
-If the command prints a version below 3.9, install a newer Python with Homebrew.
-The manual's Setup section gives the Homebrew commands.
+Below 3.9, install a newer Python with Homebrew. The manual's Setup section
+gives the Homebrew commands.
 
 The semaphore implementation uses named POSIX semaphores on every platform.
 The interface keeps that choice inside `src/buffer.c`.
