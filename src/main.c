@@ -14,7 +14,7 @@ static int at_end_of_input(FILE *input)
         if (!isspace((unsigned char)ch))
             return 0;
     }
-    return 1;
+    return !ferror(input);
 }
 
 static int parse_long(const char *text, long *out)
