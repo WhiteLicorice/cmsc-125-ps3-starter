@@ -33,8 +33,12 @@ static int parse_long(const char *text, long *out)
 static int read_long(FILE *input, long *out)
 {
     char text[32];
+    int ch;
 
     if (fscanf(input, "%31s", text) != 1)
+        return -1;
+    ch = fgetc(input);
+    if (ch != EOF && !isspace((unsigned char)ch))
         return -1;
     return parse_long(text, out);
 }

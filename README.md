@@ -4,10 +4,11 @@
 This C17 project is the starter for the CMSC 125 Problem Set 3 concurrent
 queue and lock-order graph. A mutex-protected counter sums concurrent
 increments. A bounded queue carries items between producers and consumers
-through two condition variables or POSIX semaphores. The lock-order search finds
-cycles in the supplied graph. A cycle shows a possible deadlock among the
-threads that take those locks. This README gives the repository map,
-the commands, the starting state, and the three host routes.
+through two condition variables or Portable Operating System Interface (POSIX)
+semaphores. The lock-order search finds cycles in the supplied graph. A cycle
+shows a possible deadlock among the threads that take those locks. This README
+gives the repository map, the commands, the starting state, and the three host
+routes.
 
 This project runs on Linux, on macOS, and on Windows through WSL2 Ubuntu. It
 uses POSIX threads and named POSIX semaphores on every platform.
@@ -120,11 +121,15 @@ The Xcode command line tools carry the compiler and `make`.
 xcode-select --install
 ```
 
-Check the Python 3 version. macOS ships Python 3 with the command line tools.
+Check the Python 3 version. The checks need Python 3.9 or newer. macOS ships
+Python 3 with the command line tools.
 
 ```bash
 python3 --version
 ```
+
+If the command prints a version below 3.9, install a newer Python with Homebrew.
+The manual's Setup section gives the Homebrew commands.
 
 The semaphore implementation uses named POSIX semaphores on every platform.
 The interface keeps that choice inside `src/buffer.c`.
