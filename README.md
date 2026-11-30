@@ -198,6 +198,7 @@ short README and an example in the same form. Run it with
 
 `check.sh` runs the five invariant checks after the public cases. They cover the
 two paper traces, the counter stress run, and two long lock orders over 64
-locks. One order has no cycle. The other ends with an edge that points back to
-an earlier lock. That edge closes a cycle. The checks are part of the same
-command, so no hidden suite exists.
+locks. The counter stress run starts 4 workers with 100,000 increments each. It
+must report 400000. One lock order has no cycle. The other ends with an edge
+that points back to an earlier lock. That edge closes a cycle. The checks are
+part of the same command, so no hidden suite exists.

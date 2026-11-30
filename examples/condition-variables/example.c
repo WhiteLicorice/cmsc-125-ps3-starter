@@ -34,8 +34,16 @@ int main(void)
 {
     pthread_t p, c;
 
-    pthread_create(&c, NULL, consumer, NULL);
-    pthread_create(&p, NULL, producer, NULL);
+    if (pthread_create(&c, NULL, consumer, NULL) != 0) {
+        fputs("pthread_create failed\n", stderr);
+        return 1;
+    }
+    /* Without a producer the consumer waits forever, so skip the join.
+     * The process exit ends the consumer. */
+    if (pthread_create(&p, NULL, producer, NULL) != 0) {
+        fputs("pthread_create failed\n", stderr);
+        return 1;
+    }
     pthread_join(p, NULL);
     pthread_join(c, NULL);
     printf("consumed=%d full=%d\n", consumed, full);

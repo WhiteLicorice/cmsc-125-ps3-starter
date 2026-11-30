@@ -130,10 +130,13 @@ int run_queue(enum queue_kind kind, int producers, int consumers,
     /* TODO: Allocate handles for producer threads. */
     /* TODO: Allocate argument records for consumers. */
     /* TODO: Allocate argument records for producers. */
+    /* TODO: Before each consumer starts, store the queue pointer in its
+       argument and set its count and sum to zero. */
     /* TODO: Start consumers and record how many started. */
     /* TODO: Store the queue pointer in each producer argument. */
     /* TODO: Store each producer's range identifier in its argument. */
     /* TODO: Store each producer's item count in its argument. */
+    /* TODO: Set each producer's failed flag to zero. */
     /* TODO: Start producers only after all consumers start. */
     /* TODO: Join every producer before sending any stop marker. */
     /* TODO: Send one stop marker for each consumer that started. */
@@ -145,8 +148,9 @@ int run_queue(enum queue_kind kind, int producers, int consumers,
     /* TODO: Free the consumer argument records. */
     /* TODO: Free the producer argument records. */
     /* TODO: Release initialized queue resources. */
-    /* TODO: Return -1 when setup fails or a producer failed. Record a
-       join error and keep joining the other workers. */
+    /* TODO: Return -1 when setup fails, a producer failed, or a stop
+       marker can't be stored. Record a join error, keep joining the
+       other workers, and return -1. */
     (void)queue_init;
     (void)queue_destroy;
     (void)queue_put;

@@ -34,7 +34,7 @@ int main(void)
 
     puts("parent: wait");
     if (pthread_create(&t, NULL, child, NULL) != 0) {
-        perror("pthread_create");
+        fputs("pthread_create failed\n", stderr);
         sem_close(done);
         sem_unlink(semaphore_name);
         return 1;

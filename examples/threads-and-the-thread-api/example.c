@@ -22,8 +22,15 @@ int main(void)
     int x = 1, y = 2;
     void *ra, *rb;
 
-    pthread_create(&a, NULL, worker, &x);
-    pthread_create(&b, NULL, worker, &y);
+    if (pthread_create(&a, NULL, worker, &x) != 0) {
+        fputs("pthread_create failed\n", stderr);
+        return 1;
+    }
+    if (pthread_create(&b, NULL, worker, &y) != 0) {
+        fputs("pthread_create failed\n", stderr);
+        pthread_join(a, NULL);
+        return 1;
+    }
     pthread_join(a, &ra);
     pthread_join(b, &rb);
     printf("shared=%d private=%d,%d joined=%s\n", shared, x, y,

@@ -8,4 +8,4 @@ Write `.status` as one integer followed by a newline. Write `.err` as the exact 
 
 `example.case` gives a small valid counter case. Replace it with your own case before submission. Don't change `tools/check_cases.py` or the public cases.
 
-Run `./check.sh student-cases` to check the case. Run it once against your finished implementation and once against a known defective version. Record each command, output, and exit code in `ANALYSIS.md`, with the defect the case detects.
+Run `./check.sh student-cases` to check the case. Run it once against your finished implementation. Then break your own finished module on purpose to make the defective version, run the check on it, and restore the module. Record each command, output, and exit code in `ANALYSIS.md`, with the defect the case detects.
