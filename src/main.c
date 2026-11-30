@@ -53,6 +53,16 @@ static int read_int(FILE *input, long low, long high, int *out)
     return 0;
 }
 
+/* A report that does not reach standard output is a failed run. */
+static int report_written(void)
+{
+    if (fflush(stdout) != 0 || ferror(stdout)) {
+        fputs("ps3: cannot write the report\n", stderr);
+        return 0;
+    }
+    return 1;
+}
+
 static int run_case(FILE *input)
 {
     char kind[24];
@@ -149,7 +159,7 @@ int main(int argc, char **argv)
             fputs("ps3: case failed\n", stderr);
             return 1;
         }
-        return 0;
+        return report_written() ? 0 : 1;
     }
     if (argc == 4 && strcmp(argv[1], "counter") == 0) {
         char *end;
@@ -163,7 +173,7 @@ int main(int argc, char **argv)
         if (run_counter((int)workers, (int)increments, &total) != 0)
             return 1;
         printf("counter total=%ld\n", total);
-        return 0;
+        return report_written() ? 0 : 1;
     }
     fputs("usage: run <case-file> | run counter <workers> <increments>\n",
           stderr);

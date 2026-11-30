@@ -78,7 +78,7 @@ Analysis, and Collaboration.
 | Code | Meaning |
 |---|---|
 | 0 | The case ran and every check in it passed, or a `counter` run printed its total. |
-| 1 | A case check failed, the program refused the case content, or the counter run failed. |
+| 1 | A case check failed, the program refused the case content, the counter run failed, or the report couldn't be written. |
 | 2 | The program refused the command line, the case file path, or a `counter` argument. |
 
 ## The First Run
@@ -195,5 +195,6 @@ short README and an example in the same form. Run it with
 `./check.sh student-cases`.
 
 `check.sh` runs the five invariant checks after the public cases. They cover the
-two paper traces, the counter stress run, and both lock-order results. The
-checks are part of the same command, so no hidden suite exists.
+two paper traces, the counter stress run, and two long lock orders over 64
+locks. One order has no cycle and one has a back edge. The checks are part of
+the same command, so no hidden suite exists.
