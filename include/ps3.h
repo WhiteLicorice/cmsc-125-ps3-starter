@@ -23,6 +23,8 @@ struct work_queue {
     char full_name[64];
 };
 
+/* Each function returns -1 on failure. On success, run_counter and run_queue
+ * return 0. lock_graph_has_cycle returns 1 for a cycle and 0 for no cycle. */
 int run_counter(int workers, int increments, long *total);
 int run_queue(enum queue_kind kind, int producers, int consumers,
               int items_per_producer, int capacity, int *items_consumed,

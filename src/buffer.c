@@ -28,8 +28,8 @@ static int queue_init(struct work_queue *queue, enum queue_kind kind,
     /* TODO: Set the item count to its initial value. */
     /* TODO: Allocate storage for exactly capacity items. */
     /* TODO: Initialize the queue mutex. */
-    /* TODO: Initialize the empty-queue condition variable. */
-    /* TODO: Initialize the full-queue condition variable. */
+    /* TODO: Initialize the not_empty condition variable. */
+    /* TODO: Initialize the not_full condition variable. */
     /* TODO: Initialize the free-slot semaphore to the queue capacity. */
     /* TODO: Initialize the queued-item semaphore to zero. */
     /* TODO: Release every initialized resource when setup fails. */
@@ -43,8 +43,8 @@ static void queue_destroy(struct work_queue *queue)
     /* TODO: Close the queued-item semaphore after a successful open. */
     /* TODO: Unlink the free-slot semaphore path after creating it. */
     /* TODO: Unlink the queued-item semaphore path after creating it. */
-    /* TODO: Destroy the empty-queue condition variable when initialized. */
-    /* TODO: Destroy the full-queue condition variable when initialized. */
+    /* TODO: Destroy the not_empty condition variable when initialized. */
+    /* TODO: Destroy the not_full condition variable when initialized. */
     /* TODO: Destroy the mutex after all worker threads have joined. */
     /* TODO: Free the queue's item storage. */
 }
@@ -53,15 +53,16 @@ static int queue_put(struct work_queue *queue, int value)
 {
     (void)queue;
     (void)value;
+    /* TODO: Lock a condition-variable queue before the predicate test. */
     /* TODO: Wait in a predicate loop while a condition-variable queue is full. */
     /* TODO: Reserve a free slot before locking a semaphore queue. */
-    /* TODO: Lock the queue before changing its storage or indices. */
+    /* TODO: Lock a semaphore queue before changing its storage or indices. */
     /* TODO: Store the new item at the tail index. */
     /* TODO: Advance the tail index and wrap it at the capacity boundary. */
     /* TODO: Increase the item count after storing the item. */
-    /* TODO: Signal a waiting consumer after changing the queue state. */
+    /* TODO: Signal not_empty after changing a condition-variable queue. */
     /* TODO: Unlock the queue after the state change. */
-    /* TODO: Post the queued-item semaphore after unlocking. */
+    /* TODO: Post the queued-item semaphore after unlocking a semaphore queue. */
     /* TODO: Return an error when a wait fails. */
     /* TODO: Return an error when a lock or unlock fails. */
     /* TODO: Return an error when a signal or post fails. */
@@ -72,15 +73,16 @@ static int queue_get(struct work_queue *queue, int *value)
 {
     (void)queue;
     (void)value;
+    /* TODO: Lock a condition-variable queue before the predicate test. */
     /* TODO: Wait in a predicate loop while a condition-variable queue is empty. */
     /* TODO: Reserve a queued item before locking a semaphore queue. */
-    /* TODO: Lock the queue before reading its storage or indices. */
+    /* TODO: Lock a semaphore queue before reading its storage or indices. */
     /* TODO: Copy the item at the head index to the caller's output. */
     /* TODO: Advance the head index and wrap it at the capacity boundary. */
     /* TODO: Decrease the item count after removing the item. */
-    /* TODO: Signal a waiting producer after changing the queue state. */
+    /* TODO: Signal not_full after changing a condition-variable queue. */
     /* TODO: Unlock the queue after the state change. */
-    /* TODO: Post the free-slot semaphore after unlocking. */
+    /* TODO: Post the free-slot semaphore after unlocking a semaphore queue. */
     /* TODO: Return an error when a wait fails. */
     /* TODO: Return an error when a lock or unlock fails. */
     /* TODO: Return an error when a signal or post fails. */
@@ -143,7 +145,7 @@ int run_queue(enum queue_kind kind, int producers, int consumers,
     /* TODO: Free the consumer argument records. */
     /* TODO: Free the producer argument records. */
     /* TODO: Release initialized queue resources. */
-    /* TODO: Return failure when setup fails or a producer failed. Record a
+    /* TODO: Return -1 when setup fails or a producer failed. Record a
        join error and keep joining the other workers. */
     (void)queue_init;
     (void)queue_destroy;

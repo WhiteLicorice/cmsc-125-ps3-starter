@@ -9,9 +9,9 @@ Thread T0 holds L0 and asks for L1. Thread T1 holds L1 and asks for L0. Each thr
 
 The cycle runs T0 to L1 to T1 to L0 and back to T0. This is the wait-for graph. The lock-order graph in the manual draws only L0 -> L1 and L1 -> L0, the same two-lock cycle.
 
-If every thread takes L0 before L1, no cycle can form. The program prints that state, so its output stays fixed.
+If every thread takes L0 before L1, no cycle can form. The program prints the deadlocked state, the cycle, and that prevention line. Its output stays fixed.
 
-`make check` compares those four lines against the checked-in expected file. It prints `1 of 1 outputs match` when they agree.
+`make check` compares the program's four output lines against the checked-in expected file. It prints `1 of 1 outputs match` when they agree.
 
 Run commands in this directory. You need a C compiler and `make`.
 

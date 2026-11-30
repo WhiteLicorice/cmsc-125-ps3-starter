@@ -52,7 +52,7 @@ def run_cases(root: Path, case_dir: Path) -> tuple[int, int, list[str]]:
                 f"{case.name}: process timed out after "
                 f"{CASE_TIMEOUT_SECONDS} seconds")
             continue
-        except OSError as error:  # one broken case must not hide the rest
+        except OSError as error:  # One broken case must not hide the other cases.
             failures.append(f"{case.name}: could not run: {error}")
             continue
         problems = compare(result.stdout, expected_output,

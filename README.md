@@ -32,8 +32,8 @@ You may change only these files and folders:
 - `student-cases/`, which holds the one case of your own
 
 Everything else is fixed. The starter gives you `include/ps3.h` and `src/main.c`
-complete. `cases/`, `tools/check_cases.py`, and the workflow are the grading
-corpus and its runner. The manual states every rule these files follow.
+complete. `cases/`, `tools/check_cases.py`, and the workflow are the public
+cases and their runner. The manual states every rule these files follow.
 
 ## Layout
 
@@ -43,10 +43,10 @@ src/main.c            complete: the case reader, the command line, the exit code
 src/counter.c         yours: the mutex-protected shared counter
 src/buffer.c          yours: the bounded queue, the two condition variables, the semaphores
 src/deadlock.c        yours: the lock-order graph cycle search
-cases/                the complete public corpus
+cases/                the complete set of public cases
 examples/             one worked example per Unit 2 subtopic
 student-cases/        the one boundary or failure case of your own
-tools/check_cases.py  the runner that grades the corpus
+tools/check_cases.py  the runner that grades the public cases
 tools/check_invariants.py  invariant checker that check.sh runs
 tools/trace_model.py  the paper trace model the invariants run
 tools/traces/         the paper traces the invariants run
@@ -77,15 +77,16 @@ Analysis, and Collaboration.
 
 | Code | Meaning |
 |---|---|
-| 0 | The case ran and every check in it passed, or a `counter` run printed its total. |
-| 1 | A case check failed, the program refused the case content, the counter run failed, or the report couldn't be written. |
+| 0 | The program ran the case and wrote its result line, or a `counter` run printed its total. The program doesn't check the result. `check.sh` compares it. |
+| 1 | The program refused the case content, a module returned failure, or the program couldn't write the report. |
 | 2 | The program refused the command line, the case file path, or a `counter` argument. |
 
 ## The First Run
 
 A fresh clone builds without warnings. It reports `17/43 cases passed` and
 exits 1. All 17 passing cases are invalid-input refusals. They need no completed
-module. The stubs return failure as required.
+module. For 15 of them, `src/main.c` refuses the input before it calls a module.
+The other 2 pass because the unfinished `lock_graph_has_cycle` returns failure.
 
 Two of the 5 invariant checks pass. Those two are the paper traces. The three
 program checks wait for your modules.
@@ -176,7 +177,7 @@ git --version
 python3 --version
 ```
 
-## The Corpus
+## The Public Cases
 
 The 43 cases under `cases/` are the cases the instructor grades with. Each
 `.case` file holds one workload and its limits. A valid case has an `.out` file
@@ -197,5 +198,6 @@ short README and an example in the same form. Run it with
 
 `check.sh` runs the five invariant checks after the public cases. They cover the
 two paper traces, the counter stress run, and two long lock orders over 64
-locks. One order has no cycle and one has a back edge. The checks are part of
-the same command, so no hidden suite exists.
+locks. One order has no cycle. The other ends with an edge that points back to
+an earlier lock. That edge closes a cycle. The checks are part of the same
+command, so no hidden suite exists.

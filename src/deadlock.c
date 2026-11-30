@@ -10,7 +10,7 @@ static int visit(int node, int lock_count, int graph[64][64], int degree[64],
     (void)color;
     /* TODO: Mark the current lock gray before searching its edges. */
     /* TODO: Inspect each possible outgoing lock-order edge. */
-    /* TODO: Detect a back edge whose destination is gray. */
+    /* TODO: Detect an edge to a gray lock, which closes a cycle. */
     /* TODO: Visit each white destination in the adjacency list. */
     /* TODO: Propagate a cycle result from a deeper visit. */
     /* TODO: Mark the current lock black after all edges are checked. */
@@ -38,7 +38,7 @@ int lock_graph_has_cycle(int lock_count, const int (*edges)[2], int edge_count)
     /* TODO: Start a depth-first visit at each unvisited lock. */
     /* TODO: Stop when a visit finds a cycle. */
     /* TODO: Return one for a cycle and zero when no cycle exists. */
-    /* TODO: Return failure for invalid graph input. */
+    /* TODO: Return -1 for invalid graph input. */
     (void)graph;
     (void)degree;
     (void)color;

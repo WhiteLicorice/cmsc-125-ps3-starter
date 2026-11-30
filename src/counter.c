@@ -53,7 +53,7 @@ int run_counter(int workers, int increments, long *total)
     /* TODO: Destroy the mutex after every worker has joined. */
     /* TODO: Free the worker argument records. */
     /* TODO: Free the thread handle array. */
-    /* TODO: Return failure when setup, creation, or a join fails. Record the
+    /* TODO: Return -1 when setup, creation, or a join fails. Record the
        join error and keep joining. */
     (void)count_work;
     return -1;

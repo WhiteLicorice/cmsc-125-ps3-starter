@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate LOAD, ADD, STORE traces for the manual's two-thread model."""
+"""Validate LOCK, LOAD, ADD, STORE, and UNLOCK traces for the two-thread model."""
 
 from pathlib import Path
 import sys

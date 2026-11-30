@@ -4,7 +4,8 @@ on: [push]
 # This workflow is red before the work is done, and that is the correct
 # starting state. The starter ships three unimplemented modules, so it reports
 # `17/43 cases passed`, 2 of 5 invariant checks, and exits 1. The 17 passing
-# cases are invalid-input refusals, which the failure stubs answer correctly.
+# cases are invalid-input refusals. src/main.c refuses 15 of them before it calls
+# a module. The unfinished lock_graph_has_cycle returns failure for the other 2.
 #
 # The workflow must be green on the commit you submit. That commit holds
 # every group member's work, and the run belongs to the whole group.
@@ -38,7 +39,7 @@ jobs:
 
       - run: chmod +x run check.sh
 
-      # check.sh is the complete public automated check. It builds the project
-      # and runs the published corpus. The runner compares standard output,
-      # standard error, and the exit status of every case.
+      # check.sh is the complete public automated check. It builds the project,
+      # runs the public cases, and runs the five invariant checks. The case runner
+      # compares standard output, standard error, and the exit status of each case.
       - run: ./check.sh

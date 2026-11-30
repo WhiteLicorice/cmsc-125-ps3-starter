@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Check the invariants outside the published case corpus.
+"""Check the invariants that the public cases do not cover.
 
 `check.sh` runs these checks after the public cases. Each one exercises a claim
-that the case corpus cannot state on its own:
+that the public cases cannot state on their own:
 
 1. The lost-update paper trace follows the model and ends at x=1.
 2. The mutex paper trace follows the model and ends at x=2.
 3. Four workers with 100,000 increments each report a total of 400000.
-4. An acyclic lock order over 64 locks and 64 edges reports no cycle.
+4. An acyclic lock order, one with no cycle, over 64 locks and 64 edges
+   reports no cycle.
 5. A cyclic lock order over 64 locks and 64 edges reports a cycle.
 
 Each program run stops after 30 seconds. A module that hangs fails its check,
@@ -46,7 +47,7 @@ def lock_orders() -> tuple:
 
     Both start with one chain through every lock. The acyclic order adds a
     shortcut from the first lock to the last, so a second path reaches a lock.
-    The cyclic order adds its back edge as the last edge.
+    The cyclic order ends with an edge that points back to an earlier lock.
     """
     chain = [(lock, lock + 1) for lock in range(LOCKS - 1)]
     return (chain + [(0, LOCKS - 1)],
