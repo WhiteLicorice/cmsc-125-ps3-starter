@@ -5,7 +5,9 @@ The program starts two threads that increment a shared counter under one mutex. 
 
 ## The Model
 
-Each thread repeats 10,000 increments. An increment reads the shared counter, adds one, and writes it back. Without a lock, two threads can read the same value before either writes. One increment is then lost. The mutex lets one thread finish the read, the add, and the write before the other enters. Both threads run 10,000 increments, so the count is always 20,000. The program checks that value and exits 0 when it matches.
+Each thread repeats 10,000 increments. An increment reads the shared counter, adds one, and writes it back. Without a lock, two threads can read the same value before either writes. One increment is then lost.
+
+The mutex lets one thread finish the read, the add, and the write before the other enters. Both threads run 10,000 increments, so the count is always 20,000. The program checks that value and exits 0 when it matches.
 
 The check compares the program's complete output against the checked-in expected file, including the one line the program prints for this example's fixed workload.
 
