@@ -15,7 +15,7 @@ struct counter_arg {
 static void *count_work(void *data)
 {
     struct counter_arg *arg = data;
-    /* TODO: Read the shared state pointer from the worker argument. */
+    /* TODO: Read the shared-state pointer from the worker argument. */
     /* TODO: Repeat the worker's requested number of increments. */
     /* TODO: Lock the mutex before each shared read. */
     /* TODO: Copy the protected total into a local value. */
