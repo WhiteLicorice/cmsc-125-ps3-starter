@@ -28,7 +28,7 @@ LOCKS = 64
 
 
 def run_bounded(command: list[str]) -> tuple:
-    """Run one program check. Return its result, or the timeout reason."""
+    """Run one program check. Return its result, or why it has none."""
     try:
         # A byte that is not UTF-8 is replaced, so the check can still fail.
         result = subprocess.run(command, capture_output=True, encoding="utf-8",
@@ -36,6 +36,8 @@ def run_bounded(command: list[str]) -> tuple:
                                 timeout=INVARIANT_TIMEOUT_SECONDS)
     except subprocess.TimeoutExpired:
         return None, f"timed out after {INVARIANT_TIMEOUT_SECONDS} seconds"
+    except OSError as error:
+        return None, f"could not run: {error}"
     return result, ""
 
 

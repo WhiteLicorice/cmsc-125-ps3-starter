@@ -9,8 +9,11 @@ def run_trace(path: Path) -> tuple[int, str]:
     shared = 0
     registers = [None, None]
     actions = []
-    for number, line in enumerate(
-            path.read_text(encoding="utf-8").splitlines(), 1):
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError) as error:
+        return 1, f"cannot read {path.name}: {error}"
+    for number, line in enumerate(lines, 1):
         text = line.strip()
         if text and not text.startswith("#"):
             actions.append((number, text.split()))
