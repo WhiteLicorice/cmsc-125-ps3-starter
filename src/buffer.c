@@ -30,6 +30,8 @@ static int queue_init(struct work_queue *queue, enum queue_kind kind,
     /* TODO: Initialize the queue mutex. */
     /* TODO: Initialize the not_empty condition variable. */
     /* TODO: Initialize the not_full condition variable. */
+    /* TODO: Build both semaphore names from a fixed prefix and the process ID, and store them in the queue. */
+    /* TODO: Unlink both names before you open them. */
     /* TODO: Initialize the free-slot semaphore to the queue capacity. */
     /* TODO: Initialize the queued-item semaphore to zero. */
     /* TODO: Release every initialized resource when setup fails. */
@@ -63,7 +65,7 @@ static int queue_put(struct work_queue *queue, int value)
     /* TODO: Signal not_empty after changing a condition-variable queue. */
     /* TODO: Unlock the queue after the state change. */
     /* TODO: Post the queued-item semaphore after unlocking a semaphore queue. */
-    /* TODO: Return an error when a wait fails. */
+    /* TODO: Call sem_wait again after EINTR. Return an error for any other wait failure. */
     /* TODO: Return an error when a lock or unlock fails. */
     /* TODO: Return an error when a signal or post fails. */
     return -1;
@@ -83,7 +85,7 @@ static int queue_get(struct work_queue *queue, int *value)
     /* TODO: Signal not_full after changing a condition-variable queue. */
     /* TODO: Unlock the queue after the state change. */
     /* TODO: Post the free-slot semaphore after unlocking a semaphore queue. */
-    /* TODO: Return an error when a wait fails. */
+    /* TODO: Call sem_wait again after EINTR. Return an error for any other wait failure. */
     /* TODO: Return an error when a lock or unlock fails. */
     /* TODO: Return an error when a signal or post fails. */
     return -1;

@@ -138,8 +138,23 @@ The interface keeps that choice inside `src/buffer.c`.
 
 ### Windows Through WSL2 Ubuntu
 
-Use Windows 10 version 2004 or later, or Windows 11. Open PowerShell as an
-administrator, then install the Ubuntu 24.04 release.
+Windows 10 from version 2004, and Windows 11, both work. Check the Windows
+version first. Run this line in PowerShell:
+
+```powershell
+winver
+```
+
+The window shows the Windows version and build. Windows 10 version 2004 or
+later, and Windows 11, both work.
+
+Confirm that **Virtual Machine Platform** and **Windows Subsystem for Linux**
+are both enabled under **Windows Features**. The search box finds it fastest.
+Select both boxes if they are clear. Restart when Windows asks. Both features
+need virtualization enabled in the PC firmware. When that setting is off, the
+install line fails with an error about virtualization.
+
+Open PowerShell as an administrator, then install the Ubuntu 24.04 release.
 
 ```powershell
 wsl --install -d Ubuntu-24.04
@@ -147,14 +162,17 @@ wsl --install -d Ubuntu-24.04
 
 The `-d` flag selects the release, so this installs Ubuntu 24.04.
 
-Restart Windows when the installer asks. After restart, **Ubuntu 24.04 LTS**
-opens from the Start menu for the first launch. Create the Linux account and
+Restart Windows when the installer asks. After restart, open **Ubuntu 24.04
+LTS** from the Start menu for the first launch. Create the Linux account and
 password it asks for. On later days, start the same distribution from
 PowerShell.
 
 ```powershell
-wsl -d Ubuntu-24.04
+wsl -d Ubuntu-24.04 --cd '~'
 ```
+
+`--cd '~'` opens the terminal in the Ubuntu home directory. The quotes stop
+PowerShell from expanding `~` to a Windows path.
 
 `sudo` runs the next command with administrator rights. The `-y` flag
 answers the confirmation prompts automatically.
