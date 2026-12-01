@@ -138,8 +138,7 @@ The interface keeps that choice inside `src/buffer.c`.
 
 ### Windows Through WSL2 Ubuntu
 
-Windows 10 from version 2004, and Windows 11, both work. Check the Windows
-version first. Run this line in PowerShell:
+Check the Windows version first. Run this line in PowerShell:
 
 ```powershell
 winver
