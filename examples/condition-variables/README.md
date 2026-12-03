@@ -7,7 +7,7 @@ A producer places one item in a one-slot buffer. A consumer waits on a condition
 
 One possible execution starts with the consumer. It locks the mutex, finds the buffer empty, and waits on the condition variable. That wait releases the mutex. The producer then locks, stores 42, sets the full flag, signals, and unlocks. The consumer wakes, reacquires the mutex, and finds the full flag set. It copies 42 out and clears the flag.
 
-Another execution runs the producer first. It locks the mutex, stores 42, sets the full flag, signals with no waiter, and unlocks. The consumer then locks, finds the full flag set, and takes 42 without waiting. Both runs print the same line. The `while` loop tests the predicate again after every wake. That second test stops a spurious wake from reading an empty buffer.
+Another execution runs the producer first. It locks the mutex, stores 42, sets the full flag, signals with no waiter, and unlocks. The consumer then locks, finds the full flag set, and takes 42 without waiting. Both runs print the same line. The `while` loop tests the predicate again after every wake. That second test stops a wake with no signal from reading an empty buffer.
 
 The check compares the program's complete output against the checked-in expected file.
 

@@ -31,8 +31,8 @@ You may change only these files and folders:
 - `student-cases/`, which holds the one case of your own
 
 Everything else is fixed. The starter gives you `include/ps3.h` and `src/main.c`
-complete. `cases/`, `tools/check_cases.py`, and the workflow are the grading
-corpus and its runner. The manual states every rule these files follow.
+complete. `cases/`, `tools/check_cases.py`, and the workflow are the public
+cases and their runner. The manual states every rule these files follow.
 
 ## Layout
 
@@ -42,10 +42,10 @@ src/main.c            complete: the case reader, the command line, the exit code
 src/counter.c         yours: the mutex-protected shared counter
 src/buffer.c          yours: the bounded queue, the two condition variables, the semaphores
 src/deadlock.c        yours: the lock-order graph cycle search
-cases/                the complete public corpus
+cases/                the complete public cases
 examples/             one worked example per Unit 2 subtopic
 student-cases/        the one boundary or failure case of your own
-tools/check_cases.py  the runner that grades the corpus
+tools/check_cases.py  the runner for the public cases
 tools/check_invariants.py  invariant checker that check.sh runs
 tools/trace_model.py  the paper-trace model the invariants run
 tools/traces/         the paper traces the invariants run
@@ -85,7 +85,7 @@ Analysis, and Collaboration.
 A fresh clone builds without warnings. It reports `17/43 cases passed` and
 exits 1. Two of the 5 invariant checks pass. Those two are the paper traces.
 The three program checks wait for your modules. All 17 passing cases are
-invalid-input refusals. They need no completed module. The stubs return failure
+invalid-input cases. They need no completed module. The stubs return failure
 as required.
 
 The other 26 cases need `src/counter.c`, `src/buffer.c`, and `src/deadlock.c`.
@@ -123,7 +123,6 @@ python3 --version
 ```
 
 The semaphore implementation uses named POSIX semaphores on every platform.
-The interface keeps that choice inside `src/buffer.c`.
 
 ### Windows Through WSL2 Ubuntu
 
@@ -164,11 +163,11 @@ git --version
 python3 --version
 ```
 
-## The Corpus
+## The Public Cases
 
 The 43 cases under `cases/` are the cases the instructor grades with. Each
 `.case` file holds one workload and its limits. A valid case has an `.out` file
-with the exact expected output. An invalid case also has `.err` and `.status`
+with the exact expected output. An invalid-input case also has `.err` and `.status`
 files.
 
 The runner compares standard output, standard error, and the exit status of

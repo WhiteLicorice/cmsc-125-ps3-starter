@@ -10,7 +10,7 @@ static int visit(int node, int lock_count, int graph[64][64], int degree[64],
     (void)color;
     /* TODO: Mark the current lock gray before searching its edges. */
     /* TODO: Inspect each possible outgoing lock-order edge. */
-    /* TODO: Detect a back edge whose destination is gray. */
+    /* TODO: Detect an edge to a gray lock. */
     /* TODO: Visit each white destination in the adjacency list. */
     /* TODO: Propagate a cycle result from a deeper visit. */
     /* TODO: Mark the current lock black after all edges are checked. */
