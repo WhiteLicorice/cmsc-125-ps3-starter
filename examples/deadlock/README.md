@@ -5,9 +5,9 @@ The program prints one deadlocked state. It reports each thread's held lock and 
 
 ## The Model
 
-Thread A holds L1 and asks for L2. Thread B holds L2 and asks for L1. Each thread waits for a lock the other holds, so neither can release its own, and the wait never ends. The cycle runs A to L2 to B to L1 and back to A. This is the wait-for graph. The lock-order graph in the manual draws only L0 -> L1 and L1 -> L0, the same two-lock cycle. If every thread takes L1 before L2, no cycle can form. The program prints the deadlocked state, so its output stays fixed.
+Thread A holds L1 and asks for L2. Thread B holds L2 and asks for L1. Each thread waits for a lock the other holds, so neither can release its own, and the wait never ends. The cycle runs A to L2 to B to L1 and back to A. This is the wait-for graph. The lock-order graph in the manual draws only L0 -> L1 and L1 -> L0, the same two-lock cycle. If every thread takes L1 before L2, no cycle can form. The program only prints the deadlocked state. Its output stays fixed.
 
-`make check` compares those four lines against the checked-in expected file. It prints `1 of 1 outputs match` when they agree.
+`make check` compares the program's four output lines against the checked-in expected file. It prints `1 of 1 outputs match` when they agree.
 
 Run commands in this directory. You need a C compiler and `make`.
 
