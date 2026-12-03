@@ -76,8 +76,8 @@ Analysis, and Collaboration.
 
 | Code | Meaning |
 |---|---|
-| 0 | The case ran and every check in it passed, or a `counter` run printed its total. |
-| 1 | A case check failed, the program refused the case content, or the counter run failed. |
+| 0 | The program ran the case and printed a result. `./run` doesn't compare it. A `counter` run printed its total. |
+| 1 | The program refused the case content, or the operation failed. |
 | 2 | The program refused the command line, the case file path, or a `counter` argument. |
 
 ## The First Run
@@ -108,13 +108,15 @@ sudo apt install -y build-essential make git python3
 
 ### macOS
 
-The Xcode command line tools carry the compiler and `make`.
+The Xcode command line tools carry the compiler, `make`, and `git`. Python 3
+comes with them.
 
 ```bash
 xcode-select --install
 ```
 
-Check the Python 3 version. macOS ships Python 3 with the command line tools.
+Check the Python 3 version. If `python3 --version` reports something older than
+3.9, install a newer one with Homebrew, as the manual's macOS section says.
 
 ```bash
 python3 --version

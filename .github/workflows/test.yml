@@ -38,7 +38,8 @@ jobs:
 
       - run: chmod +x run check.sh
 
-      # check.sh is the complete public automated check. It builds the project
-      # and runs the published corpus. The runner compares standard output,
-      # standard error, and the exit status of every case.
+      # check.sh is the complete public automated check. It builds the project,
+      # runs the published corpus, and then runs the invariant checks. The
+      # runner compares standard output, standard error, and the exit status
+      # of every case.
       - run: ./check.sh

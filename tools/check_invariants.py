@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Check the invariants outside the published case corpus.
+"""Run five invariant checks after the public cases.
 
-`check.sh` runs these checks after the public cases. Each one exercises a claim
-that the case corpus cannot state on its own:
+Two check the shipped paper traces, one runs 4 workers by 100,000 increments,
+and two repeat published lock-order cases:
 
 1. The lost-update paper trace follows the model and ends at x=1.
 2. The mutex paper trace follows the model and ends at x=2.
